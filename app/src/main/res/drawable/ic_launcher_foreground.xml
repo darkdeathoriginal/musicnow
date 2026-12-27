@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- equaliser bars whose middle one is a download arrow -->
+    <path android:fillColor="#FF8FD9B6" android:pathData="M34,46h6v16h-6zM68,46h6v16h-6z" />
+    <path android:fillColor="#FFF5B54A" android:pathData="M50.5,34h7v22h8.5l-12,14 -12,-14h8.5z" />
+    <path android:fillColor="#FF8FD9B6" android:pathData="M42,74h24v4h-24z" />
+</vector>

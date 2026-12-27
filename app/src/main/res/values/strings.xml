@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MusicNow</string>
+    <string name="share_target">Download with MusicNow</string>
+
+    <string name="tab_search">Search</string>
+    <string name="tab_downloads">Downloads</string>
+
+    <string name="search_hint">Song, video or YouTube link</string>
+    <string name="search_empty_title">Find something to download</string>
+    <string name="search_empty_body">Search by name, paste a YouTube link, or tap Share in the YouTube app and choose MusicNow.</string>
+    <string name="no_results">No videos match that search.</string>
+    <string name="paste">Paste</string>
+    <string name="clear">Clear</string>
+    <string name="download_song">Download song</string>
+    <string name="views">%s views</string>
+
+    <string name="audio">Audio</string>
+    <string name="video">Video</string>
+    <string name="option_m4a">M4A</string>
+    <string name="option_m4a_detail">Plays everywhere, has cover art</string>
+    <string name="option_opus">Opus</string>
+    <string name="option_opus_detail">Best sound quality</string>
+    <string name="download_started">Added to downloads</string>
+    <string name="show">Show</string>
+
+    <string name="downloads_empty_title">No downloads yet</string>
+    <string name="downloads_empty_body">Songs are saved to Music/MusicNow and videos to Movies/MusicNow.</string>
+    <string name="queued">Waiting</string>
+    <string name="starting">Starting</string>
+    <string name="downloading">Downloading</string>
+    <string name="saving">Saving</string>
+    <string name="saved">Saved to your phone</string>
+    <string name="progress_of">%1$s of %2$s</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Try again</string>
+    <string name="more">More</string>
+    <string name="share">Share</string>
+    <string name="delete_file">Delete file</string>
+    <string name="remove_from_list">Remove from list</string>
+    <string name="delete_title">Delete this file?</string>
+    <string name="delete_body">“%s” will be removed from your phone.</string>
+    <string name="delete">Delete</string>
+    <string name="cannot_open">Can’t open this file. It may have been moved or deleted.</string>
+
+    <string name="account">YouTube account</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="close">Close</string>
+    <string name="account_signed_out">Without signing in, YouTube usually stops a download after about the first minute. Sign in to download full songs and videos.\n\nGoogle may restrict accounts used with unofficial apps, so a spare account is safer.</string>
+    <string name="account_signed_in">You’re signed in. MusicNow uses this account to download from YouTube.</string>
+    <string name="sign_in_getting_code">Getting a code…</string>
+    <string name="sign_in_steps">Open the page below, enter this code and approve the request. This screen closes when you’re done.</string>
+    <string name="copy_and_open">Copy code and open page</string>
+
+    <string name="channel_progress">Download progress</string>
+    <string name="channel_done">Finished downloads</string>
+    <plurals name="more_waiting">
+        <item quantity="one">and %d more</item>
+        <item quantity="other">and %d more</item>
+    </plurals>
+
+    <string name="error_login_required">YouTube wants you to sign in before it sends the whole file.</string>
+    <string name="error_signin_check">YouTube is asking this account to confirm it’s not a bot. Try again later.</string>
+    <string name="error_ip_blocked">YouTube is refusing this network. Try another Wi-Fi or mobile data.</string>
+    <string name="error_age_restricted">This video is age-restricted. Sign in with an adult account to download it.</string>
+    <string name="error_unavailable">This video is private, removed or not available here.</string>
+    <string name="error_live">Live streams can’t be downloaded until they end.</string>
+    <string name="error_login_expired">The code expired before it was approved.</string>
+    <string name="error_network">Can’t reach YouTube. Check your connection.</string>
+    <string name="error_webview">The download engine didn’t start. Update Android System WebView in the Play Store.</string>
+    <string name="error_interrupted">The download was interrupted.</string>
+    <string name="error_storage">Your phone is out of storage space.</string>
+    <string name="error_failed">Something went wrong. Try again.</string>
+</resources>
