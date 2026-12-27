@@ -21,6 +21,11 @@ class MainActivity : ComponentActivity() {
         setContent { MusicNowTheme { MainScreen(model) } }
     }
 
+    override fun onStart() {
+        super.onStart()
+        (application as MusicNowApp).updater.checkInBackground()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handle(intent)

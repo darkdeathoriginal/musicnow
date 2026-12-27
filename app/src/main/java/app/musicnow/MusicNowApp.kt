@@ -3,6 +3,7 @@ package app.musicnow
 import android.app.Application
 import app.musicnow.download.DownloadRepository
 import app.musicnow.engine.YoutubeEngine
+import app.musicnow.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,6 +17,9 @@ class MusicNowApp : Application() {
     lateinit var downloads: DownloadRepository
         private set
 
+    lateinit var updater: AppUpdater
+        private set
+
     override fun onCreate() {
         super.onCreate()
         val workDir = File(cacheDir, "work")
@@ -24,5 +28,6 @@ class MusicNowApp : Application() {
         workDir.mkdirs()
         engine = YoutubeEngine(this, workDir)
         downloads = DownloadRepository(this, engine, scope)
+        updater = AppUpdater(this, scope)
     }
 }

@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.musicnow.R
 import app.musicnow.engine.Choice
 import app.musicnow.engine.Kind
+import app.musicnow.update.CheckResult
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,12 +49,15 @@ fun MainScreen(model: MainViewModel) {
     val selection by model.selection.collectAsStateWithLifecycle()
     val signIn by model.signIn.collectAsStateWithLifecycle()
     val signedIn by model.signedIn.collectAsStateWithLifecycle()
+    val update by model.update.collectAsStateWithLifecycle()
     var accountOpen by rememberSaveable { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     val startedText = stringResource(R.string.download_started)
     val showText = stringResource(R.string.show)
+    val upToDateText = stringResource(R.string.update_none)
+    val checkFailedText = stringResource(R.string.update_check_failed)
     val askForNotifications = rememberNotificationRequest()
     fun started() {
         askForNotifications()
@@ -143,11 +147,25 @@ fun MainScreen(model: MainViewModel) {
                 accountOpen = false
                 model.startSignIn()
             },
+            onCheckForUpdate = {
+                accountOpen = false
+                scope.launch {
+                    when (model.checkForUpdate()) {
+                        CheckResult.UPDATE -> Unit
+                        CheckResult.UP_TO_DATE -> snackbar.showSnackbar(upToDateText)
+                        CheckResult.FAILED -> snackbar.showSnackbar(checkFailedText)
+                    }
+                }
+            },
             onSignOut = {
                 accountOpen = false
                 model.signOut()
             },
         )
+    }
+    // installing restarts the app, so running downloads and an open sign-in come first
+    if (signIn == null && downloads.none { it.state.isActive }) {
+        UpdateDialog(update, onInstall = model::installUpdate, onDismiss = model::dismissUpdate)
     }
     signIn?.let { SignInDialog(it, onDismiss = model::closeSignIn, onRetry = model::startSignIn) }
 }

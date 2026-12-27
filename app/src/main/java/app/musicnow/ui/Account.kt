@@ -7,23 +7,45 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import app.musicnow.BuildConfig
 import app.musicnow.R
 
 @Composable
-fun AccountDialog(signedIn: Boolean, onDismiss: () -> Unit, onSignIn: () -> Unit, onSignOut: () -> Unit) = AlertDialog(
+fun AccountDialog(
+    signedIn: Boolean,
+    onDismiss: () -> Unit,
+    onSignIn: () -> Unit,
+    onSignOut: () -> Unit,
+    onCheckForUpdate: () -> Unit,
+) = AlertDialog(
     onDismissRequest = onDismiss,
     title = { Text(stringResource(R.string.account)) },
-    text = { Text(stringResource(if (signedIn) R.string.account_signed_in else R.string.account_signed_out)) },
+    text = {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(if (signedIn) R.string.account_signed_in else R.string.account_signed_out))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.version, BuildConfig.VERSION_NAME),
+                    Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                TextButton(onCheckForUpdate) { Text(stringResource(R.string.update_check)) }
+            }
+        }
+    },
     confirmButton = {
         if (signedIn) TextButton(onSignOut) { Text(stringResource(R.string.sign_out)) }
         else TextButton(onSignIn) { Text(stringResource(R.string.sign_in)) }

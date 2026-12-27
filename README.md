@@ -22,6 +22,23 @@ accounts used with unofficial apps, so prefer a spare one.
 
 The original bot also generates BotGuard tokens to pass YouTube's bot check. MusicNow deliberately does not.
 
+## Updates
+
+MusicNow asks GitHub for a newer release when you open it, at most twice a day, and offers to install it. You can
+also check from the account icon. The first time, Android asks you to allow installs from MusicNow.
+
+To publish one, set the version in `app/build.gradle.kts`, build, and tag the release with the same version:
+
+```
+gradlew :app:assembleRelease
+gh release create v1.2.0 app/build/outputs/apk/release/app-release.apk --target main --title "MusicNow 1.2.0" --notes "What changed"
+```
+
+- The repository has to be public, because the app reads releases without signing in.
+- Every release must be signed with the same key. Android refuses an update signed with another one. The key is read
+  from `musicnow-signing` in your user folder; keep a backup of that folder and never commit it.
+- Drafts and pre-releases are ignored.
+
 ## How it works
 
 | Part | Where |
@@ -30,6 +47,7 @@ The original bot also generates BotGuard tokens to pass YouTube's bot check. Mus
 | Hidden WebView that runs it, with network and file access through Kotlin | `app/.../engine` |
 | Joining tracks and writing tags, in place of ffmpeg | `app/.../media` |
 | Queue, history and foreground service | `app/.../download` |
+| Updates from GitHub Releases | `app/.../update` |
 | Compose UI | `app/.../ui` |
 
 ## Building
@@ -44,8 +62,8 @@ gradlew :app:testDebugUnitTest
 After changing `engine/src`, run `npm install` once and `npm run build` in `engine`. `npm test` covers format
 selection and `npm run smoke -- <folder>` checks the engine against live YouTube.
 
-The release build is signed with the local debug key so it can be installed by hand. Use your own key before
-giving it to anyone else.
+Without that signing folder, release builds fall back to your local debug key. They install fine, but can't update an
+app signed with the published key.
 
 ## Licence
 

@@ -40,9 +40,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val app = application as MusicNowApp
     private val engine = app.engine
     private val repository = app.downloads
+    private val updater = app.updater
 
     val downloads = repository.items
     val signedIn = engine.signedIn
+    val update = updater.state
 
     private val _tab = MutableStateFlow(Tab.SEARCH)
     val tab = _tab.asStateFlow()
@@ -138,6 +140,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun signOut() {
         viewModelScope.launch { load { engine.signOut() } }
     }
+
+    suspend fun checkForUpdate() = updater.check()
+    fun installUpdate() = updater.install()
+    fun dismissUpdate() = updater.dismiss()
 
     private suspend fun <T> load(block: suspend () -> T): Load<T> = try {
         Load.Ready(block())
